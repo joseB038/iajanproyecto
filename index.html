@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jan IA - Guía Completa | Inteligencia Artificial Descentralizada</title>
+    <meta name="description" content="Descubre Jan IA: la plataforma que democratiza la inteligencia artificial. Ejecuta modelos de IA localmente con privacidad y control total.">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .controls-section {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .speech-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        .control-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .control-btn:active {
+            transform: translateY(0);
+        }
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: white;
+            font-size: 14px;
+        }
+        .voice-select {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 12px;
+            border-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+        .voice-select option {
+            background: #333;
+            color: white;
+        }
+        .speed-range {
+            width: 100px;
+            accent-color: white;
+        }
+        #speedValue {
+            font-weight: bold;
+            min-width: 40px;
+        }
+        
+        /* Mejoras para dispositivos táctiles */
+        @media (hover: none) and (pointer: coarse) {
+            .info-button:hover {
+                transform: none;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+            .card:hover {
+                transform: none;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            }
+            .control-btn:hover {
+                transform: none;
+                background: rgba(255,255,255,0.2);
+            }
+            .intro-image:hover {
+                transform: none;
+            }
+        }
+        
+        /* Mejoras de accesibilidad */
+        *:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+        
+        button:focus {
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+        }
+        
+        /* Animaciones suaves para todos */
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        /* Mejora del contraste para texto */
+        .card-content p, .card-content li {
+            color: #444;
+        }
+        
+        p {
+            line-height: 1.6;
+            color: #666;
+        }
+        .buttons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+            padding: 0 10px;
+        }
+        .info-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            touch-action: manipulation;
+        }
+        .info-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .info-button:active {
+            transform: translateY(-1px);
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .info-section h3 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .info-section ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        .info-section li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .intro-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .intro-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s ease;
+        }
+        .intro-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .intro-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .intro-highlight {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+        .company-info-section {
+            margin-bottom: 40px;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+            padding: 0 10px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .card-content p {
+            margin: 15px 0;
+            color: #555;
+        }
+        .card-content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        .card-content li {
+            margin-bottom: 8px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .section-image {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+        .section-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .section-text h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .video-section {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        .video-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .video-section p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            padding-bottom: 56.25%; /* Aspect ratio 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+        .video-description {
+            font-style: italic;
+            color: #777 !important;
+            font-size: 14px !important;
+            margin-top: 15px !important;
+        }
+        .highlight-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        /* Responsive design para todos los dispositivos */
+        
+        /* Tablets (768px - 1024px) */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+            .info-cards {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            .section-header {
+                gap: 20px;
+            }
+            .section-image {
+                width: 250px;
+                height: 180px;
+            }
+            .video-container {
+                max-width: 700px;
+            }
+        }
+        
+        /* Tablets pequeñas y móviles grandes (481px - 768px) */
+        @media (max-width: 768px) and (min-width: 481px) {
+            body {
+                padding: 8px;
+            }
+            .container {
+                padding: 20px;
+                border-radius: 8px;
+            }
+            .intro-image {
+                width: 180px;
+                height: 140px;
+            }
+            .card-image {
+                height: 160px;
+            }
+            .info-cards {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 5px;
+            }
+            .buttons-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 12px;
+                padding: 0 5px;
+            }
+            .info-button {
+                padding: 16px 20px;
+                font-size: 15px;
+                min-height: 55px;
+            }
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .section-image {
+                width: 100%;
+                max-width: 350px;
+                height: 200px;
+            }
+            .video-section {
+                padding: 25px 15px;
+                margin: 25px 0;
+            }
+            .video-section h2 {
+                font-size: 24px;
+            }
+            .controls-section {
+                padding: 15px;
+            }
+            .speech-controls {
+                gap: 10px;
+            }
+            .control-btn {
+                padding: 12px 18px;
+                font-size: 14px;
+                min-width: 140px;
+            }
+            .language-selector {
+                gap: 12px;
+                font-size: 14px;
+            }
+            .voice-select {
+                width: 160px;
+                padding: 8px;
+            }
+        }
+        
+        /* Móviles (320px - 480px) */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+                font-size: 14px;
+            }
+            .container {
+                padding: 15px;
+                border-radius: 8px;
+            }
+            h1 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+            h3 {
+                font-size: 18px;
+            }
+            .intro-section {
+                padding: 20px 15px;
+            }
+            .intro-image {
+                width: 150px;
+                height: 120px;
+            }
+            .intro-text {
+                font-size: 16px;
+            }
+            .card {
+                padding: 20px 15px;
+            }
+            .card-image {
+                height: 140px;
+            }
+            .info-cards {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 0;
+            }
+            .buttons-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 0;
+            }
+            .info-button {
+                padding: 15px 20px;
+                font-size: 14px;
+                min-height: 50px;
+                width: 100%;
+            }
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .section-image {
+                width: 100%;
+                max-width: 300px;
+                height: 180px;
+            }
+            .video-section {
+                padding: 20px 10px;
+                margin: 20px 0;
+            }
+            .video-section h2 {
+                font-size: 22px;
+            }
+            .video-section p {
+                font-size: 14px;
+            }
+            .controls-section {
+                padding: 12px;
+            }
+            .speech-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .control-btn {
+                width: 100%;
+                padding: 14px 16px;
+                font-size: 14px;
+                margin: 0;
+            }
+            .language-selector {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            .voice-select {
+                width: 100%;
+                padding: 10px;
+            }
+            .speed-range {
+                width: 80%;
+            }
+            .info-section {
+                padding: 20px 15px;
+                margin-top: 15px;
+            }
+            .info-section h3 {
+                font-size: 18px;
+            }
+            .info-section ul {
+                padding-left: 15px;
+            }
+            .info-section li {
+                font-size: 14px;
+                margin-bottom: 6px;
+            }
+        }
+        
+        /* Móviles muy pequeños (menos de 320px) */
+        @media (max-width: 319px) {
+            body {
+                padding: 3px;
+                font-size: 13px;
+            }
+            .container {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 20px;
+            }
+            .intro-image {
+                width: 120px;
+                height: 100px;
+            }
+            .card {
+                padding: 15px 10px;
+            }
+            .video-section {
+                padding: 15px 5px;
+            }
+            .control-btn {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Guía Completa de Jan IA</h1>
+            <div class="controls-section">
+                <div class="speech-controls">
+                    <button id="translateBtn" class="control-btn">🌐 Traducir a Español</button>
+                    <button id="speakBtn" class="control-btn">🔊 Leer Texto</button>
+                    <button id="stopBtn" class="control-btn">⏹️ Detener</button>
+                </div>
+                <div class="language-selector">
+                    <label for="voiceSelect">Voz:</label>
+                    <select id="voiceSelect" class="voice-select">
+                        <option value="es-ES">Español (España)</option>
+                        <option value="es-MX">Español (México)</option>
+                        <option value="es-AR">Español (Argentina)</option>
+                    </select>
+                    <label for="speedRange">Velocidad:</label>
+                    <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1" class="speed-range">
+                    <span id="speedValue">1.0x</span>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <section class="intro-section">
+                <img src="imagen1.png" alt="Jan IA - Inteligencia Artificial Descentralizada" class="intro-image">
+                <h2>🚀 Introducción a Jan IA</h2>
+                <p class="intro-text">Jan IA es una plataforma revolucionaria que democratiza el acceso a la inteligencia artificial, permitiendo a usuarios ejecutar modelos de IA de forma local y privada. Esta herramienta representa un cambio hacia la descentralización del poder de la IA, devolviendo el control a los usuarios individuales y organizaciones.</p>
+                <p class="intro-highlight">Descubre todo lo que necesitas saber sobre esta innovadora plataforma:</p>
+            </section>
+
+            <section class="company-info-section">
+                <h2>📋 Información de la Empresa</h2>
+                <div class="info-cards">
+                    <div class="card">
+                        <img src="imagen2.jpg" alt="Fundadores de Jan IA" class="card-image">
+                        <h3>✅ ¿Quién la creó?</h3>
+                        <div class="card-content">
+                            <p><strong>Empresa registrada:</strong> Jan AI Pte. Ltd</p>
+                            <p><strong>Ubicación:</strong> Singapur</p>
+                            <ul>
+                                <li>No hay un solo "fundador" claramente destacado públicamente</li>
+                                <li>La compañía está construida "en público" con apoyo de la comunidad open-source</li>
+                                <li>El proyecto está "construido sobre los hombros de gigantes"</li>
+                                <li>Integra tecnologías como llama.cpp para la inferencia</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="imagen3.png" alt="Funcionalidades de Jan IA" class="card-image">
+                        <h3>🔍 ¿Qué hace Jan IA?</h3>
+                        <div class="card-content">
+                            <p><strong>Funcionalidad principal:</strong></p>
+                            <ul>
+                                <li>Permite descargar y ejecutar modelos de lenguaje localmente</li>
+                                <li>Utiliza modelos de la comunidad open-source</li>
+                                <li>Ejecuta en tu propio hardware</li>
+                                <li>También permite conectar con proveedores en la nube</li>
+                                <li>Enfoque principal: "tu hardware, tus datos"</li>
+                            </ul>
+                            <p><strong>Disponibilidad:</strong> Windows, macOS, Linux</p>
+                            <p><strong>En desarrollo:</strong> Versiones móviles, web y servidor</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="imagen4.jpg" alt="Importancia de Jan IA en la descentralización" class="card-image">
+                        <h3>🧭 Importancia y Relevancia</h3>
+                        <div class="card-content">
+                            <p><strong>Tendencia de descentralización:</strong></p>
+                            <ul>
+                                <li>Representa la democratización del uso de IA</li>
+                                <li>El poder y los datos no están únicamente en gigantes tecnológicos</li>
+                                <li>Los usuarios tienen opción de control privado</li>
+                                <li>Alternativa importante a soluciones centralizadas</li>
+                                <li>Fomenta la independencia tecnológica</li>
+                            </ul>
+                            <p class="highlight-text">Jan se perfila como una alternativa crucial en el ecosistema de IA descentralizada.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="video-section">
+                <h2>🎥 Video Tutorial de Jan IA</h2>
+                <p>Mira este video para entender mejor cómo funciona Jan IA y sus capacidades:</p>
+                <div class="video-container">
+                    <iframe 
+                        src="https://www.youtube.com/embed/3imlSgr7KZg?si=ZDxed4jgssKQFCRO" 
+                        title="Tutorial de Jan IA" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-description">Este video te mostrará las funcionalidades principales de Jan IA y cómo empezar a usarla en tu computadora.</p>
+            </section>
+
+            <section>
+                <div class="section-header">
+                    <img src="imagen5.jpg" alt="Casos de uso de Jan IA" class="section-image">
+                    <div class="section-text">
+                        <h2>💻 ¿Dónde puedes usar Jan IA?</h2>
+                        <p>Jan IA se puede utilizar en casi cualquier computadora moderna y también está ampliando su uso a otros entornos. Explora las diferentes opciones disponibles:</p>
+                    </div>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="info-button" onclick="mostrarInfo(1)">1. En tu Computadora</button>
+                    <button class="info-button" onclick="mostrarInfo(2)">2. Servidores Locales</button>
+                    <button class="info-button" onclick="mostrarInfo(3)">3. Modelos en la Nube</button>
+                    <button class="info-button" onclick="mostrarInfo(4)">4. Dispositivos Móviles</button>
+                    <button class="info-button" onclick="mostrarInfo(5)">5. Integración con Apps</button>
+                </div>
+                
+                <div id="info-container">
+                    <div id="info-1" class="info-section" style="display: none;">
+                        <h3>🖥️ En tu Computadora (PC o laptop)</h3>
+                        <p><strong>Es el uso principal.</strong> Jan se instala como una aplicación de escritorio disponible para Windows, macOS y Linux. Desde ahí puedes usar modelos de IA sin conexión o conectarte a modelos en la nube.</p>
+                        <ul>
+                            <li>Ideal para programadores, estudiantes, investigadores o escritores</li>
+                            <li>Funciona sin depender de internet</li>
+                            <li>Control total sobre tus datos</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="info-2" class="info-section" style="display: none;">
+                        <h3>🏢 En Servidores Locales o Empresariales</h3>
+                        <p>Se puede instalar en un servidor interno para que un grupo de personas use la misma IA sin exponer datos a la nube.</p>
+                        <ul>
+                            <li>Muchas empresas la usan para proteger información privada</li>
+                            <li>Acceso compartido para equipos de trabajo</li>
+                            <li>Máxima seguridad de datos sensibles</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="info-3" class="info-section" style="display: none;">
+                        <h3>☁️ Conexión a Modelos en la Nube</h3>
+                        <p>Si prefieres, puedes conectar Jan IA con APIs de OpenAI, Anthropic, Mistral o Groq.</p>
+                        <ul>
+                            <li>Combina el poder de los modelos en la nube</li>
+                            <li>Mantiene la privacidad del entorno local</li>
+                            <li>Acceso a los modelos más avanzados</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="info-4" class="info-section" style="display: none;">
+                        <h3>📱 En Dispositivos Móviles (en desarrollo)</h3>
+                        <p>El equipo de Jan anunció versiones para Android y iOS que permitirán chatear con los modelos locales o conectados a la nube desde el celular.</p>
+                        <ul>
+                            <li>Algunas versiones de prueba ya existen</li>
+                            <li>Aún no están del todo abiertas al público</li>
+                            <li>Pronto disponible para uso móvil</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="info-5" class="info-section" style="display: none;">
+                        <h3>🔗 Integrado con Otras Aplicaciones</h3>
+                        <p>Mediante los "conectores" o su API compatible con OpenAI, Jan puede integrarse con herramientas populares.</p>
+                        <ul>
+                            <li>Compatible con: Notion, Slack, Gmail, Google Drive, Figma</li>
+                            <li>Se puede usar dentro de flujos de automatización locales</li>
+                            <li>API compatible con OpenAI para fácil integración</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Guía de Jan IA. Información educativa sobre inteligencia artificial descentralizada.</p>
+            <p><small>Jan AI es desarrollado por Jan AI Pte. Ltd. - Esta es una guía informativa independiente.</small></p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript para la funcionalidad de los botones y lector de texto
+        console.log("Página de Jan IA con lector de texto cargada correctamente");
+        
+        // Variables globales para el lector de texto
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+        let isTranslated = false;
+        let originalTexts = {};
+        
+        // Función para obtener todo el texto de la página
+        function getPageText() {
+            const textElements = document.querySelectorAll('p, h1, h2, h3, li, .intro-text, .intro-highlight');
+            let fullText = '';
+            textElements.forEach(element => {
+                if (element.textContent.trim()) {
+                    fullText += element.textContent.trim() + '. ';
+                }
+            });
+            return fullText;
+        }
+        
+        // Función para traducir texto usando Google Translate API (simulada)
+        async function translateText(text, targetLang = 'es') {
+            // Simulación de traducción - en un entorno real usarías Google Translate API
+            const translations = {
+                'Jan AI is a revolutionary platform': 'Jan IA es una plataforma revolucionaria',
+                'democratizes access to artificial intelligence': 'que democratiza el acceso a la inteligencia artificial',
+                'allowing users to run AI models locally and privately': 'permitiendo a los usuarios ejecutar modelos de IA de forma local y privada',
+                'This tool represents a shift towards decentralization': 'Esta herramienta representa un cambio hacia la descentralización',
+                'returning control to individual users and organizations': 'devolviendo el control a usuarios individuales y organizaciones',
+                'Discover everything you need to know': 'Descubre todo lo que necesitas saber',
+                'about this innovative platform': 'sobre esta plataforma innovadora'
+            };
+            
+            // Si el texto ya está en español, no lo traducimos
+            if (text.includes('Jan IA') || text.includes('inteligencia artificial')) {
+                return text;
+            }
+            
+            // Simulamos una traducción básica
+            let translatedText = text;
+            for (const [en, es] of Object.entries(translations)) {
+                translatedText = translatedText.replace(new RegExp(en, 'gi'), es);
+            }
+            
+            return translatedText;
+        }
+        
+        // Función para leer el texto
+        function speakText() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                return;
+            }
+            
+            const text = getPageText();
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            
+            // Configurar la voz
+            const selectedVoice = document.getElementById('voiceSelect').value;
+            const voices = speechSynthesis.getVoices();
+            const voice = voices.find(v => v.lang.includes(selectedVoice.split('-')[0])) || voices[0];
+            
+            currentUtterance.voice = voice;
+            currentUtterance.lang = selectedVoice;
+            currentUtterance.rate = parseFloat(document.getElementById('speedRange').value);
+            currentUtterance.pitch = 1;
+            currentUtterance.volume = 1;
+            
+            // Eventos
+            currentUtterance.onstart = () => {
+                document.getElementById('speakBtn').textContent = '⏸️ Pausar';
+                document.getElementById('speakBtn').disabled = false;
+                document.getElementById('stopBtn').disabled = false;
+            };
+            
+            currentUtterance.onend = () => {
+                document.getElementById('speakBtn').textContent = '🔊 Leer Texto';
+                document.getElementById('stopBtn').disabled = true;
+            };
+            
+            currentUtterance.onerror = (event) => {
+                console.error('Error en la síntesis de voz:', event);
+                alert('Error al reproducir el audio. Verifica que tu navegador soporte síntesis de voz.');
+            };
+            
+            speechSynthesis.speak(currentUtterance);
+        }
+        
+        // Función para detener la lectura
+        function stopSpeech() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                document.getElementById('speakBtn').textContent = '🔊 Leer Texto';
+                document.getElementById('stopBtn').disabled = true;
+            }
+        }
+        
+        // Función para traducir la página (simulada)
+        async function translatePage() {
+            const translateBtn = document.getElementById('translateBtn');
+            
+            if (!isTranslated) {
+                translateBtn.textContent = '🔄 Traduciendo...';
+                translateBtn.disabled = true;
+                
+                // Simular tiempo de traducción
+                setTimeout(() => {
+                    // Aquí iría la lógica real de traducción
+                    isTranslated = true;
+                    translateBtn.textContent = '🇺🇸 Mostrar Original';
+                    translateBtn.disabled = false;
+                    alert('Texto traducido al español (simulación)');
+                }, 2000);
+            } else {
+                // Volver al original
+                isTranslated = false;
+                translateBtn.textContent = '🌐 Traducir a Español';
+                alert('Texto restaurado al original');
+            }
+        }
+        
+        // Función para actualizar el valor de velocidad
+        function updateSpeed() {
+            const speedValue = document.getElementById('speedRange').value;
+            document.getElementById('speedValue').textContent = speedValue + 'x';
+        }
+        
+        // Función para mostrar información específica (mantener funcionalidad existente)
+        function mostrarInfo(numero) {
+            // Ocultar todas las secciones
+            const todasLasSecciones = document.querySelectorAll('.info-section');
+            todasLasSecciones.forEach(seccion => {
+                seccion.style.display = 'none';
+            });
+            
+            // Mostrar la sección seleccionada
+            const seccionSeleccionada = document.getElementById(`info-${numero}`);
+            if (seccionSeleccionada) {
+                seccionSeleccionada.style.display = 'block';
+                
+                // Hacer scroll suave hacia la sección
+                seccionSeleccionada.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'nearest' 
+                });
+            }
+            
+            // Remover clase activa de todos los botones
+            const todosLosBotones = document.querySelectorAll('.info-button');
+            todosLosBotones.forEach(boton => {
+                boton.classList.remove('active');
+            });
+            
+            // Agregar clase activa al botón seleccionado
+            event.target.classList.add('active');
+            
+            console.log(`Mostrando información de la sección ${numero}`);
+        }
+        
+        // Event listeners
+        window.addEventListener('load', function() {
+            console.log("Todos los recursos se han cargado");
+            
+            // Configurar event listeners para los controles de voz
+            document.getElementById('translateBtn').addEventListener('click', translatePage);
+            document.getElementById('speakBtn').addEventListener('click', speakText);
+            document.getElementById('stopBtn').addEventListener('click', stopSpeech);
+            document.getElementById('speedRange').addEventListener('input', updateSpeed);
+            
+            // Cargar voces disponibles
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = () => {
+                    console.log('Voces cargadas:', speechSynthesis.getVoices().length);
+                };
+            }
+            
+            // Inicializar estado de botones
+            document.getElementById('stopBtn').disabled = true;
+        });
+        
+        // Agregar estilo para botón activo (mantener funcionalidad existente)
+        const style = document.createElement('style');
+        style.textContent = `
+            .info-button.active {
+                background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+                transform: translateY(-2px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
